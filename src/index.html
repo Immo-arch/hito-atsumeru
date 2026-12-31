@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ひとあつめるゲーム</title>
-<meta name="claude:search" content="ひとあつめるゲーム。指1本で街を歩き、白い棒人間を仲間にして、2分間でいちばん大きな群れを目指す子ども向けの群衆ゲーム。コンピューターの群れとぶつかると大きいほうが相手の仲間を取り込む。ビル、家、学校、消防署、駐車場、公園などが並ぶ明るいおもちゃの街を上から見る3D表示で、6チームが競うで、難易度は3つ。自分の色を10種類から選べて、音と紙吹雪がある。画面の外にいる相手の方向は、端のアイコンで分かる。タブレットでの滑らかさを測る機能もある。crowd game, io game, kids game, prototype.">
+<meta name="claude:search" content="ひとあつめるゲーム。指1本で街を歩き、白い棒人間を仲間にして、2分間でいちばん大きな群れを目指す子ども向けの群衆ゲーム。コンピューターの群れとぶつかると大きいほうが相手の仲間を取り込む。ビル、家、学校、消防署、駐車場、公園などが並ぶ明るいおもちゃの街を上から見る3D表示で、6チームが競うで、難易度は3つ。自分の色を10種類から選べて、音と紙吹雪がある。集めた人数がポイントになり、10人スタート、すいよせ、スピードのアイテムと交換できる。画面の外にいる相手の方向は、端のアイコンで分かる。タブレットでの滑らかさを測る機能もある。crowd game, io game, kids game, prototype.">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1c2b4d;--blue:#1f5cff;--sun:#ffd23f;--red:#ef5b4c;--paper:#fffaf0}
@@ -48,6 +48,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
 </style>
 <div id="ways" aria-hidden="true"></div><div id="tags"></div>
 <div id="hud" hidden><div id="n"><b id="num">1</b>にん</div><div id="mid"><div id="clock">2:00</div><div id="safe" hidden></div></div><div id="side"><button id="menu">とめる</button><ol class="rank" id="rank"></ol></div></div>
+<div id="powers" hidden></div>
 <div id="pop" aria-live="polite"></div>
 <div id="joy" hidden><i></i></div>
 
@@ -60,7 +61,7 @@ h1{margin:0;font-weight:900;font-size:clamp(46px,11vw,104px);line-height:1.05;co
 </style>
 <div class="over" id="title"><h1 style="font-size:clamp(34px,9vw,88px);white-space:nowrap">ひとあつめるゲーム</h1><p>しろい ひとに さわると なかま！ ２ふんで いちばん おおきな むれに なろう</p>
 <div class="pick" id="lev"><button data-v="easy">やさしい</button><button data-v="normal">ふつう</button><button data-v="hard">むずかしい</button></div>
-<button class="big" id="play" disabled>よみこみちゅう</button><button id="wear">いろを えらぶ</button><div class="small"><button class="snd"></button><button id="menu2">おとな用：動きの計測</button><button class="full">全画面</button></div></div>
+<button class="big" id="play" disabled>よみこみちゅう</button><div class="small"><button class="ten"></button><button class="shop"></button><button id="wear">いろを えらぶ</button></div><div class="small"><button class="snd"></button><button id="menu2">おとな用：動きの計測</button><button class="full">全画面</button></div></div>
 <div id="dress" hidden><div class="pick" id="col" role="group" aria-label="いろ"></div><button class="big" id="done">これにする</button></div>
 <div id="paper" aria-hidden="true"></div>
 <style>
@@ -78,7 +79,27 @@ h1{margin:0;font-weight:900;font-size:clamp(46px,11vw,104px);line-height:1.05;co
 @media(prefers-reduced-motion:reduce){#paper{display:none}}
 </style>
 <div class="over dim" id="pause" hidden><h1>おやすみちゅう</h1><button class="big" id="resume">つづける</button><div class="small"><button id="quit">やめる</button><button class="snd"></button><button class="full">全画面</button></div></div>
-<div class="over dim" id="end" hidden><h1 id="head"></h1><p id="msg"></p><ol class="rank" id="final"></ol><button class="big" id="again">もういっかい</button><button id="home">さいしょに もどる</button></div>
+<div class="over dim" id="end" hidden><h1 id="head"></h1><p id="msg"></p><ol class="rank" id="final"></ol><button class="big" id="again">もういっかい</button><div class="small"><button class="ten"></button><button class="shop"></button><button id="home">さいしょに もどる</button></div></div>
+<style>
+.small .ten,.small .shop,.small #wear,.small #home{font-size:17px}
+.ten[aria-pressed=true]{background:var(--sun);outline:4px solid var(--ink)}
+#store{background:#1c2b4dd9}
+#pts{background:var(--sun);border-radius:16px;padding:8px 24px;font-weight:900;font-size:28px;line-height:1.2}
+#goods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(900px,100%)}
+#goods>div{background:var(--paper);border-radius:22px;padding:16px;display:grid;gap:8px;justify-items:center;align-content:space-between}
+#goods svg{width:84px;height:84px}
+#goods b{font-weight:900;font-size:22px;line-height:1.2}#goods span{font-weight:800;font-size:16px;line-height:1.4}#goods em{font-style:normal;font-weight:800;font-size:16px}
+#goods button{background:var(--red);color:#fff;font-size:19px;width:100%}#goods button:disabled{background:#cfc8ba;color:#5d6478;cursor:default}
+@media(max-width:600px){#goods{grid-template-columns:1fr;gap:10px}#goods>div{grid-template-columns:64px minmax(0,1fr);text-align:left;justify-items:start;padding:12px;gap:2px 12px}#goods svg{width:60px;height:60px;grid-row:span 3}#goods button{grid-column:1/-1;margin-top:6px}}
+@media(max-height:560px){#goods svg{width:48px;height:48px}#goods>div{padding:10px;gap:4px}#goods b{font-size:19px}}
+#powers{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:14px}
+#powers button{position:relative;width:92px;height:92px;padding:0;border-radius:50%;background:var(--paper);border:6px solid var(--ink);display:grid;place-items:center;touch-action:none}
+#powers button.go{background:var(--sun);border-color:#fff}
+#powers svg{width:52px;height:52px}
+#powers i{position:absolute;right:-8px;top:-8px;min-width:34px;height:34px;border-radius:17px;background:var(--red);color:#fff;font-style:normal;font-weight:900;font-size:19px;line-height:34px;padding:0 6px}
+#powers button.go i{background:var(--ink)}
+</style>
+<div class="over" id="store" hidden><h1 style="font-size:clamp(32px,7vw,60px)">アイテムこうかん</h1><div id="pts"></div><div id="goods"></div><button class="big" id="shut">とじる</button></div>
 <style>
 .dim{background:#1c2b4d80}
 .small,.pick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
@@ -125,13 +146,24 @@ const CFG={leaderSpeed:8,followerMax:11.5,walkerSpeed:1.6,touch:1.6,space:.85,wa
 // 難易度：相手の数、相手の速さ、最初の街の人、最初の仲間、自分を追い始める距離（0は追わない）、寄り道の割合、寄り道の割合、寄り道の割合
 const LEVEL={easy:{rivals:5,speed:.55,walkers:440,friends:5,hunt:0,lazy:.45},normal:{rivals:5,speed:.75,walkers:420,friends:0,hunt:4,lazy:.26},hard:{rivals:5,speed:.92,walkers:400,friends:0,hunt:8,lazy:.12}};
 // 選べる色：名前、色、文字の色、紛らわしい色
-const COLORS=[['あか','#e0262b','#fff',[1,8]],['オレンジ','#ff7f11','#1c2b4d',[0,2]],['きいろ','#ffd91a','#1c2b4d',[1,3]],['きみどり','#8fdc2e','#1c2b4d',[2,4]],['みどり','#0f7a3d','#fff',[3]],
+const COLORS=[['あか','#e0262b','#fff',[1,8]],['オレンジ','#ff7f11','#1c2b4d',[0,2]],['きいろ','#ffd91a','#1c2b4d',[1,3]],['きみどり','#a8ee1c','#1c2b4d',[2,4]],['みどり','#0f7a3d','#fff',[3]],
   ['みずいろ','#22c3e6','#1c2b4d',[6]],['あお','#1f5cff','#fff',[5,7]],['むらさき','#8a2fc4','#fff',[6,8]],['ピンク','#ff4fa8','#1c2b4d',[0,7]],['くろ','#20242e','#fff',[]]];
-const RIVAL=[0,4,7,9,2,5,8,1,6,3];                        // 相手に使う色の優先順
+const RIVAL=[3,8];                                        // 相手に必ず入れる色（自分の色と紛らわしいときを除く）
+const LAB=COLORS.map(c=>{const n=parseInt(c[1].slice(1),16),[r,g,b]=[n>>16,n>>8&255,n&255].map(v=>(v/=255)>.04045?((v+.055)/1.055)**2.4:v/12.92),f=t=>t>.00886?Math.cbrt(t):7.787*t+16/116;
+  const x=f((.4124*r+.3576*g+.1805*b)/.9505),y=f(.2126*r+.7152*g+.0722*b),z=f((.0193*r+.1192*g+.9505*b)/1.089);return[116*y-16,500*(x-y),200*(y-z)]});
+const apart=(a,b)=>Math.hypot(LAB[a][0]-LAB[b][0],LAB[a][1]-LAB[b][1],LAB[a][2]-LAB[b][2]);
 // 名前、色、帽子の形、帽子の色、文字の色。0番は自分
 const TEAM=[['きみ','','top','#ffd23f',''],['','','cone','#ffffff',''],['','','box','#ffd23f',''],['','','fin','#ff7a3c',''],['','','ball','#ffffff',''],['','','cat','#ffffff','']],TM_=6;
+// アイテム：必要なポイント、効く秒数
+const ITEM={ten:{cost:100,name:'10にんスタート',info:'さいしょから<br>10にんで はじまる'},
+  mag:{cost:150,sec:20,name:'すいよせ',info:'20びょう ちかくの<br>ひとを ひきよせる'},
+  spd:{cost:150,sec:20,name:'スピード',info:'20びょう はやく<br>あるける'}};
+const POWER={reach:13,pull:14,speed:1.5,maxHave:9};        // すいよせの届く距離と速さ、スピードの倍率、持てる数
 const START=[[0,0],[-39,13],[39,39],[-13,-39],[39,-13],[-13,65]];
 const store={get(k){try{return localStorage.getItem('nakama-'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('nakama-'+k,v)}catch(e){}}};
+const bag={pt:0,ten:0,mag:0,spd:0};for(const k in bag)bag[k]=Math.max(0,Math.floor(+store.get('bag-'+k)||0));
+const saveBag=()=>{for(const k in bag)store.set('bag-'+k,bag[k])};
+let useTen=false,startTen=false;const on={mag:0,spd:0};       // on：効果の残り秒数
 let level=LEVEL[store.get('level')]?store.get('level'):'easy',myCol=+(store.get('color')??[6,8,5,4][+store.get('col')||0]);if(!COLORS[myCol])myCol=6;
 const PARK=['0,0','-1,-2','1,-1','-2,1','2,2','2,-1','-1,1'];           // 人が集まりやすい広場・公園・駐車場
 const parks=[...PARK].map(k=>k.split(',').map(v=>v*CFG.pitch));
@@ -309,9 +341,10 @@ const M=CFG.max,X=new Float32Array(M),Z=new Float32Array(M),VX=new Float32Array(
 const C=2,G=72,head=new Int32Array(G*G),next=new Int32Array(M);
 const cell=v=>Math.max(0,Math.min(G-1,((v+72)/C)|0));
 const cTeam=TEAM.map(()=>new T.Color());
-function dress(){const mine=COLORS[myCol],use=[];
-  for(const c of RIVAL)if(use.length<5&&c!==myCol&&!mine[3].includes(c)&&!use.some(u=>COLORS[u][3].includes(c)))use.push(c);
-  for(const c of RIVAL)if(use.length<5&&c!==myCol&&!mine[3].includes(c)&&!use.includes(c))use.push(c);
+function dress(){const mine=COLORS[myCol],use=[],ok=c=>c!==myCol&&!mine[3].includes(c)&&!use.includes(c);
+  for(const c of RIVAL)if(ok(c))use.push(c);
+  while(use.length<5){let best=-1,pick=0;COLORS.forEach((_,c)=>{if(!ok(c))return;const d=Math.min(...[myCol,...use].map(u=>apart(u,c)))+Math.random()*22;if(d>best){best=d;pick=c}});use.push(pick)}   // なるべく似ていない色を、毎回少し変えて選ぶ
+  use.sort(()=>Math.random()-.5);
   TEAM[0][1]=mine[1];TEAM[0][4]=mine[2];TEAM[0][3]=[1,2,3].includes(myCol)?'#ffffff':'#ffd23f';
   use.forEach((c,i)=>{const t=TEAM[i+1];[t[0],t[1]]=COLORS[c];t[4]=COLORS[c][2]});
   TEAM.forEach((t,k)=>{cTeam[k].set(t[1]);makeHat(hats[k],k);tags[k].style.background=t[1];tags[k].style.color=ways[k].d.style.color=t[4];ways[k].d.style.setProperty('--c',t[1]);ways[k].i.innerHTML=`<svg viewBox="0 0 48 48" fill="currentColor">${ICON[t[2]]}</svg>`});$('n').style.background=TEAM[0][1];$('n').style.color=TEAM[0][4]}
@@ -340,7 +373,7 @@ function reset(test){
   const L=LEVEL[level];K=test?1:1+L.rivals;clock=spawn=0;over='';peak=1;size_.fill(0);alive.fill(0);outAt.fill(1e9);DX.fill(0);DZ.fill(0);LV.fill(0);take.fill(1);
   for(let t=0;t<K;t++){alive[t]=1;size_[t]=1;team[t]=t;[X[t],Z[t]]=START[t];VX[t]=VZ[t]=A[t]=PH[t]=0;SPD[t]=CFG.leaderSpeed*(t?L.speed:1);men.setColorAt(t,cTeam[t]);
     Object.assign(ai[t],{t:Math.random()*.4,x:0,z:0,sx:X[t],sz:Z[t],st:0,turn:0,flee:7+t*1.5,hunt:15-t*2})}
-  const f=test?total-1:L.friends;N=test?total:Math.min(total-100,K+f+Math.round(L.walkers*total/700));
+  const f=test?total-1:startTen?9:L.friends;on.mag=on.spd=0;N=test?total:Math.min(total-100,K+f+Math.round(L.walkers*total/700));
   for(let i=K;i<N;i++){if(i<K+f){const k=i-K+1,r=.6*Math.sqrt(k),a=k*2.4;team[i]=-1;setTeam(i,0);VX[i]=VZ[i]=0;PH[i]=Math.random()*6;A[i]=0;X[i]=Math.cos(a)*r;Z[i]=Math.sin(a)*r}else walker(i)}
   peak=size_[0];men.instanceColor.needsUpdate=true}
 
@@ -380,9 +413,11 @@ function lose(i,b){const a=team[i],k=a*TM_+b;if(size_[b]<=size_[a]||take[k]<1)re
 
 function step(dt){
   clock+=dt;
+  for(const k in on)if(on[k]>0){on[k]=Math.max(0,on[k]-dt);if(!on[k])sfx.fade()}
+  const fast=on.spd>0?POWER.speed:1,reach=on.mag>0?POWER.reach+rad(0):0;
   for(let t=1;t<K;t++)if(alive[t])think(t,dt);
   for(let t=0;t<K;t++){if(!alive[t])continue;const ox=X[t],oz=Z[t];
-    X[t]+=DX[t]*SPD[t]*dt;Z[t]+=DZ[t]*SPD[t]*dt;solid(t);LV[t*2]=VX[t]=(X[t]-ox)/dt;LV[t*2+1]=VZ[t]=(Z[t]-oz)/dt}
+    {const v=SPD[t]*(t?1:fast)*dt;X[t]+=DX[t]*v;Z[t]+=DZ[t]*v}solid(t);LV[t*2]=VX[t]=(X[t]-ox)/dt;LV[t*2+1]=VZ[t]=(Z[t]-oz)/dt}
   for(let k=0;k<take.length;k++)take[k]=Math.min(1,take[k]+CFG.takePerSec*dt);
   if(mode!=='test'){spawn+=dt*CFG.spawnPerSec;for(;spawn>=1;spawn--)if(N<total-(free<120?0:100)&&!slow)walker(N++,true)}
   // 近くの相手だけ調べるためのマス目
@@ -392,6 +427,7 @@ function step(dt){
   for(let i=0;i<N;i++){
     if(team[i]===-2)continue;
     if(team[i]===-1){left++; // 街の人
+      if(reach){const dx=X[0]-X[i],dz=Z[0]-Z[i],d=Math.hypot(dx,dz);if(d<reach&&d>.1){VX[i]=dx/d*POWER.pull;VZ[i]=dz/d*POWER.pull;X[i]+=VX[i]*dt;Z[i]+=VZ[i]*dt;solid(i);TM[i]=.2;continue}}
       TM[i]-=dt;if(TM[i]<=0){TM[i]=2+Math.random()*4;const a=Math.random()*6.283;VX[i]=Math.sin(a)*CFG.walkerSpeed;VZ[i]=Math.cos(a)*CFG.walkerSpeed}
       X[i]+=VX[i]*dt;Z[i]+=VZ[i]*dt;if(solid(i))TM[i]=Math.min(TM[i],.3);continue}
     let sx=0,sz=0;const cx=cell(X[i]),cz=cell(Z[i]);
@@ -403,9 +439,9 @@ function step(dt){
         if(d<S2){const q=Math.sqrt(d)||.01,f=(S-q)/q;sx+=dx*f;sz+=dz*f}}
     if(i<K||team[i]<0)continue;
     const t=team[i];if(!alive[t]){team[i]=-1;continue}
-    const Rr=rad(t),dx=X[t]-X[i],dz=Z[t]-Z[i],d=Math.hypot(dx,dz)||.01,pull=d>Rr?Math.min(CFG.followerMax,(d-Rr)*3)/d:0;
+    const Rr=rad(t),FM=CFG.followerMax*(t?1:fast),dx=X[t]-X[i],dz=Z[t]-Z[i],d=Math.hypot(dx,dz)||.01,pull=d>Rr?Math.min(FM,(d-Rr)*3)/d:0;
     let vx=LV[t*2]*.9+dx*pull+sx*9,vz=LV[t*2+1]*.9+dz*pull+sz*9;const v=Math.hypot(vx,vz);
-    if(v>CFG.followerMax){vx*=CFG.followerMax/v;vz*=CFG.followerMax/v}
+    if(v>FM){vx*=FM/v;vz*=FM/v}
     const k=Math.min(1,dt*10);VX[i]+=(vx-VX[i])*k;VZ[i]+=(vz-VZ[i])*k;
     X[i]+=VX[i]*dt;Z[i]+=VZ[i]*dt;solid(i);
     // はぐれた仲間を戻す
@@ -418,7 +454,12 @@ const table=()=>{const l=[];for(let t=0;t<K;t++)l.push({t,n:size_[t],out:!alive[
   l.sort((a,b)=>a.out-b.out||(a.out?b.at-a.at:b.n-a.n));l.forEach((e,i)=>{const p=l[i-1];e.r=p&&!e.out&&!p.out&&p.n===e.n?p.r:i+1});return l};
 
 let zoom=1.6,trainAt=150;
-function draw(dt){
+const aura=(r0,c,o)=>{const m=new T.Mesh(new T.RingGeometry(r0,1,48).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false}));m.visible=false;m.renderOrder=2;scene.add(m);return m};
+const magA=aura(.93,'#ffffff',.9),magB=aura(.8,'#ffffff',.5),spdA=aura(.72,'#ffd23f',.95);
+function auraDraw(){const live=mode==='play'||mode==='pause'||mode==='end',m=live&&on.mag>0,q=live&&on.spd>0,r=POWER.reach+rad(0);magA.visible=magB.visible=m;spdA.visible=q;
+  if(m){magA.position.set(X[0],.12,Z[0]);magA.scale.setScalar(r);const k=1-clock*1.1%1;magB.position.set(X[0],.11,Z[0]);magB.scale.setScalar(Math.max(.1,r*k))}
+  if(q){spdA.position.set(X[0],.13,Z[0]);spdA.scale.setScalar(2.1+Math.sin(clock*14)*.25)}}
+function draw(dt){auraDraw();
   men.count=blob.count=N;
   trainAt+=dt*9;train(trainAt);
   const m=men.instanceMatrix.array,b=blob.instanceMatrix.array,w=swing.array;
@@ -436,14 +477,15 @@ function draw(dt){
   renderer.render(scene,cam);tagDraw();wayDraw()}
 const tv=new T.Vector3();
 // 画面の外にいる相手の方向を、画面の端に示す
-let box_={l:0,b:0},boxT=0;
+let box_={l:0,b:0},boxT=0,low_={r:0,t:1e9};
 function wayDraw(){const w=innerWidth,h=innerHeight,m=64,top=w<600?140:160,cx=w/2,cy=h/2,list=[];
-  if(boxT--<=0){const r=$('side').getBoundingClientRect();box_={l:r.left,b:r.bottom};boxT=30}   // 順位表の場所
+  if(boxT--<=0){const r=$('side').getBoundingClientRect();box_={l:r.left,b:r.bottom};const q=$('powers').getBoundingClientRect();low_=q.width?{r:q.right,t:q.top}:{r:0,t:1e9};boxT=30}   // 順位表の場所
   for(let t=1;t<TM_;t++){const o=ways[t];o.on=mode==='play'&&t<K&&!!alive[t]&&tags[t].hidden;if(!o.on)continue;
     const dx=X[t]-X[0],dz=Z[t]-Z[0],d=Math.hypot(dx,dz)||1,u=dx/d,v=dz/d;
     const k=Math.min(u>0?(w-m-cx)/u:u<0?(m-cx)/u:1e9,v>0?(h-m-cy)/v:v<0?(top-cy)/v:1e9);
     o.x=cx+u*k;o.y=cy+v*k;o.a=Math.atan2(u,-v);o.s=(d<35?1.12:d<70?1:.86)*(w<600?.8:1);list.push(o)}
-  const fit=o=>{o.x=Math.max(m,Math.min(w-m,o.x));o.y=Math.max(top,Math.min(h-m,o.y));if(o.x>box_.l-56&&o.y<box_.b+58){if(box_.b+58-o.y<o.x-box_.l+56)o.y=box_.b+58;else o.x=box_.l-56}};
+  const fit=o=>{o.x=Math.max(m,Math.min(w-m,o.x));o.y=Math.max(top,Math.min(h-m,o.y));if(o.x>box_.l-56&&o.y<box_.b+58){if(box_.b+58-o.y<o.x-box_.l+56)o.y=box_.b+58;else o.x=box_.l-56}
+    if(o.x<low_.r+46&&o.y>low_.t-46){if(o.y-low_.t<low_.r-o.x)o.y=low_.t-46;else o.x=low_.r+46}};
   list.forEach(fit);const G=w<600?66:74;
   for(let q=0;q<14;q++)for(let i=0;i<list.length;i++)for(let j=0;j<i;j++){const a=list[i],b=list[j];let dx=a.x-b.x,dy=a.y-b.y;const d=Math.hypot(dx,dy);if(d>=G)continue;
     if(d<1){dx=0;dy=1}const side=a.x<=m+1||a.x>=w-m-1;       // 重なったら端に沿ってずらす
@@ -504,6 +546,10 @@ const sfx={tap:()=>tone(660,.09,0,'sine',.4,880),
   mile:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.18,i*.08)),
   tick:()=>tone(880,.08,0,'square',.12),
   go:()=>[523,784].forEach((f,i)=>tone(f,.16,i*.12)),
+  mag:()=>{for(let i=0;i<6;i++)tone(300+i*70,.22,i*.1,'sine',.6,620+i*110)},
+  spd:()=>{tone(260,.4,0,'sawtooth',.3,1500);[784,988,1319].forEach((f,i)=>tone(f,.12,.22+i*.07,'triangle',.5))},
+  fade:()=>tone(620,.3,0,'sine',.4,300),
+  buy:()=>[988,1319,1568,2093].forEach((f,i)=>tone(f,.16,i*.07,'triangle',.5)),
   // 相手のチームを全部取り込んだとき：ドーン、せり上がり、キラキラ
   eat(){tJoin=performance.now()+900;tone(190,.45,0,'sine',1,45);tone(95,.5,0,'triangle',.9,40);tone(220,.38,.06,'sawtooth',.35,1320);
     for(const f of[523,659,784,1047])tone(f,.75,.42,'triangle',.5);[1568,2093,2637,3136,2637,3136].forEach((f,i)=>tone(f,.16,.5+i*.085,'sine',.45))},
@@ -519,22 +565,41 @@ let paperT=0;function paper(n){const c=['#ef5b4c','#ffd23f','#1f5cff','#ffffff',
   clearTimeout(paperT);paperT=setTimeout(()=>$('paper').textContent='',3500)}
 
 // ---- 画面 ----
-const hideAll=()=>{for(const i of['title','pause','end','panel','hud','dress'])$(i).hidden=true;joy.hidden=true;pid=null};
-function toTitle(){$('paper').textContent='';mode='title';reset(false);hideAll();$('title').hidden=false}
+const hideAll=()=>{for(const i of['title','pause','end','panel','hud','dress','store','powers'])$(i).hidden=true;joy.hidden=true;pid=null};
+const ART={ten:'<g fill="#1f5cff"><circle cx="16" cy="18" r="7"/><path d="M8 44V32a8 8 0 0 1 16 0v12z"/><circle cx="48" cy="18" r="7"/><path d="M40 44V32a8 8 0 0 1 16 0v12z"/></g><g fill="#1c2b4d"><circle cx="32" cy="24" r="9"/><path d="M21 58V43a11 11 0 0 1 22 0v15z"/></g><path d="M22 17h20v4H22zM26 7h12l2 10H24z" fill="#ffd23f"/>',
+  mag:'<path d="M10 8h14v24a8 8 0 0 0 16 0V8h14v24a22 22 0 0 1-44 0z" fill="#e0262b"/><path d="M10 8h14v10H10zM40 8h14v10H40z" fill="#c9d1dc"/><path d="M10 18h14v2H10zM40 18h14v2H40z" fill="#1c2b4d"/>',
+  spd:'<path d="M38 3L12 36h16l-6 25 30-36H34z" fill="#ff9d0a" stroke="#1c2b4d" stroke-width="3" stroke-linejoin="round"/>'};
+const pic=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ART[k]}</svg>`;
+function showBag(){if(!bag.ten)useTen=false;
+  for(const b of document.querySelectorAll('.ten')){b.hidden=!bag.ten;b.textContent=(useTen?'✓ ':'')+`10にんスタート のこり${bag.ten}`;b.setAttribute('aria-pressed',useTen)}
+  for(const b of document.querySelectorAll('.shop'))b.textContent=`アイテムこうかん（${bag.pt}ポイント）`;
+  $('pts').textContent=`いま ${bag.pt}ポイント`;
+  $('goods').innerHTML=Object.entries(ITEM).map(([k,t])=>`<div>${pic(k)}<b>${t.name}</b><span>${t.info}</span><em>もっている かず ${bag[k]}</em><button data-k="${k}"${bag.pt<t.cost||bag[k]>=POWER.maxHave?' disabled':''}>${bag[k]>=POWER.maxHave?'いっぱい':bag.pt<t.cost?`あと ${t.cost-bag.pt}ポイント`:`${t.cost}ポイントで こうかん`}</button></div>`).join('')}
+$('goods').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k||bag.pt<ITEM[k].cost||bag[k]>=POWER.maxHave)return;bag.pt-=ITEM[k].cost;bag[k]++;if(k==='ten')useTen=true;saveBag();showBag();sfx.buy()};
+for(const b of document.querySelectorAll('.ten'))b.onclick=()=>{useTen=!useTen;showBag()};
+let from='title';for(const b of document.querySelectorAll('.shop'))b.onclick=()=>{from=mode==='end'?'end':'title';$(from).hidden=true;showBag();$('store').hidden=false};
+$('shut').onclick=()=>{$('store').hidden=true;$(from).hidden=false};
+// 試合中のボタン。もう片方の指で操作しながらでも押せるよう、触れた瞬間に反応させる
+$('powers').innerHTML=['mag','spd'].map(k=>`<button data-k="${k}" aria-label="${ITEM[k].name}">${pic(k)}<i></i></button>`).join('');
+function power(k){if(mode!=='play'||over||on[k]>0||!bag[k])return;bag[k]--;on[k]=ITEM[k].sec;saveBag();sfx[k]();pop(ITEM[k].name+'！');powers()}
+for(const b of $('powers').children){b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();wake();power(b.dataset.k)});b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();power(b.dataset.k)}})}
+function powers(){let any=false;for(const b of $('powers').children){const k=b.dataset.k,g=on[k]>0;b.hidden=!g&&!bag[k];any=any||!b.hidden;b.classList.toggle('go',g);b.lastChild.textContent=g?Math.ceil(on[k]):'×'+bag[k]}$('powers').hidden=!any}
+function toTitle(){showBag();$('paper').textContent='';mode='title';reset(false);hideAll();$('title').hidden=false}
 function wear(){level_=level;level='easy';mode='dress';reset(false);level=level_;for(let k=K,n=0;team[k]===0&&k<N;k++,n++){X[k]=[-1.7,1.7,-3.1,3.1,0][n%5];Z[k]=[-1.3,-1.3,-2,-2,-3.2][n%5]}for(let i=K;i<N;i++)if(team[i]<0&&Z[i]>-5&&Math.hypot(X[i],Z[i])<22)Z[i]=-9-Math.random()*6;hideAll();$('dress').hidden=false}
 let level_=level;
 function openPanel(){mode='panel';hideAll();$('panel').hidden=false}
-function play(){mode='play';reset(false);hideAll();$('hud').hidden=false;$('menu').textContent='とめる';shown=0;mile=0;hurry=false;lastSec=99;wasSafe=true;ateAt=-9;$('paper').textContent='';hud()}
+function play(){startTen=useTen&&bag.ten>0;if(startTen){bag.ten--;saveBag()}useTen=useTen&&bag.ten>0;dress();mode='play';reset(false);startTen=false;hideAll();powers();boxT=0;$('hud').hidden=false;$('menu').textContent='とめる';shown=0;mile=0;hurry=false;lastSec=99;wasSafe=true;ateAt=-9;$('paper').textContent='';hud()}
 function pause(){if(mode!=='play')return;mode='pause';wayDraw();joy.hidden=true;pid=null;$('pause').hidden=false;hush()}
 const rows=(el,l,rank)=>{el.textContent='';for(const e of l){const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');li.style.background=TEAM[e.t][1];li.style.color=TEAM[e.t][4];if(!e.t)li.className='me';if(e.out)li.className+=' out';
   a.textContent=(rank?e.r+'い ':'')+TEAM[e.t][0];b.textContent=e.out?'':e.n;li.append(a,b);el.append(li)}};
 function hud(){const left=Math.max(0,Math.ceil(CFG.matchSec-clock)),safe=Math.ceil(CFG.safeSec-clock);
   $('clock').textContent=(left/60|0)+':'+String(left%60).padStart(2,'0');$('clock').classList.toggle('hurry',left<=10);
-  $('safe').hidden=safe<=0;if(safe>0)$('safe').textContent=`あと ${safe}びょうは ぶつかっても へいき`;rows($('rank'),table())}
+  $('safe').hidden=safe<=0;if(safe>0)$('safe').textContent=`あと ${safe}びょうは ぶつかっても へいき`;rows($('rank'),table());powers()}
 function finishMatch(){mode='end';wayDraw();joy.hidden=true;pid=null;$('hud').hidden=true;const l=table(),me=l.find(e=>!e.t),key='best-'+level,old=+store.get(key)||0;
   if(peak>old)store.set(key,peak);
+  bag.pt=Math.min(99999,bag.pt+peak);saveBag();showBag();$('powers').hidden=true;
   $('head').textContent=over==='caught'?'つかまっちゃった':me.r===1?'いちばん！':me.r+'い！';
-  $('msg').textContent=(over==='all'?'あいてを ぜんぶ なかまに したよ！ ':'')+`さいこう ${peak}にん あつめたね！ `+(peak>old&&old?'しんきろく！':`これまでの きろく ${Math.max(old,peak)}にん`);
+  $('msg').textContent=(over==='all'?'あいてを ぜんぶ なかまに したよ！ ':'')+`さいこう ${peak}にん あつめたね！ `+(peak>old&&old?'しんきろく！':`これまでの きろく ${Math.max(old,peak)}にん`)+` ＋${peak}ポイント！`;
   if(over==='caught')sfx.caught();else if(me.r===1){sfx.win(clock-ateAt<1?1.25:0);paper(70)}else sfx.end();
   $('final').hidden=over==='caught';if(over!=='caught')rows($('final'),l,true);$('end').hidden=false}
 function onOut(t,by){if(mode!=='play')return;if(by===0){ateAt=clock;sfx.eat();paper(50);pop(TEAM[t][0]+'を ぜんぶ なかまに した！')}else pop(TEAM[t][0]+'が いなくなった')}
@@ -575,8 +640,8 @@ function loop(now){requestAnimationFrame(loop);
     if(wasSafe&&clock>=CFG.safeSec){wasSafe=false;sfx.go()}if(over)finishMatch()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pid=null;joy.hidden=true;if(mode==='test')openPanel();else pause();hush()}else if(mode!=='pause')wake()});
 el.addEventListener('webglcontextlost',e=>{e.preventDefault();mode='panel';fail('表示が止まりました。ページを開き直してください');$('title').hidden=false});
-dress();size();reset(false);$('play').disabled=false;$('play').textContent='あそぶ';
-window.game={TEAM,sfx,ways,cam,draw:()=>({...renderer.info.render}),inside:(x,z)=>rects(x,z).some(q=>x>q[0]&&x<q[2]&&z>q[1]&&z<q[3]),X,Z,team,size:size_,DX,DZ,alive,P,H,open,CFG,reset,step,setLevel:v=>{level=v},setMode:v=>{mode=v},info:()=>({N,K,over,peak,clock,mode,sizes:[...size_]}),table};
+dress();size();reset(false);showBag();$('play').disabled=false;$('play').textContent='あそぶ';
+window.game={bag,on,saveBag,showBag,TEAM,sfx,ways,cam,draw:()=>({...renderer.info.render}),inside:(x,z)=>rects(x,z).some(q=>x>q[0]&&x<q[2]&&z>q[1]&&z<q[3]),X,Z,team,size:size_,DX,DZ,alive,P,H,open,CFG,reset,step,setLevel:v=>{level=v},setMode:v=>{mode=v},info:()=>({N,K,over,peak,clock,mode,sizes:[...size_]}),table};
 requestAnimationFrame(loop);
 }
 }
