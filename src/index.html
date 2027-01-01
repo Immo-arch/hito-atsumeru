@@ -60,10 +60,10 @@ h1{margin:0;font-weight:900;font-size:clamp(46px,11vw,104px);line-height:1.05;co
 .big{background:var(--red);color:#fff;font-size:34px;font-weight:900;padding:18px 56px;border-radius:26px;box-shadow:0 8px 0 #a8342a}
 .big:active{transform:translateY(5px);box-shadow:0 3px 0 #a8342a}
 </style>
-<div class="over" id="title"><h1 style="font-size:clamp(34px,9vw,88px);white-space:nowrap">ひとあつめるゲーム</h1><p id="rule"></p>
+<div class="over" id="title"><h1 style="font-size:clamp(34px,9vw,88px);white-space:nowrap">ひとあつめるゲーム</h1><p id="rule"></p><p id="rest" hidden></p>
 <div class="pick" id="place" role="group" aria-label="ステージ"><button data-v="city"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 44V20h12v24z" fill="#ef6a5a"/><path d="M16 44V6h16v38z" fill="#3f6fb5"/><path d="M32 44V26h12v18z" fill="#ffcf4d"/><path d="M20 11h3v4h-3zM25 11h3v4h-3zM20 19h3v4h-3zM25 19h3v4h-3zM20 27h3v4h-3zM25 27h3v4h-3zM8 25h4v4H8zM36 31h4v4h-4z" fill="#fff"/></svg>まち</button><button data-v="snow"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 2h44v44H2z" fill="#8fc4ea"/><path d="M12 42V26h24v16z" fill="#c9503f"/><path d="M7 27L24 11l17 16z" fill="#fff"/><path d="M2 40h44v6H2z" fill="#fff"/><path d="M21 42v-9h6v9z" fill="#ffe3a1"/><g fill="#fff"><circle cx="8" cy="9" r="2"/><circle cx="38" cy="8" r="2"/><circle cx="17" cy="6" r="1.6"/><circle cx="42" cy="18" r="1.6"/><circle cx="5" cy="20" r="1.6"/></g></svg>ゆきの まち</button><button data-v="brick"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 2h44v44H2z" fill="#b9dcef"/><path d="M8 46V14h20v32z" fill="#a94a33"/><path d="M28 46V24h14v22z" fill="#c78a5a"/><path d="M7 12h22v4H7z" fill="#e2d3bd"/><path d="M12 20h4v5h-4zM20 20h4v5h-4zM12 29h4v5h-4zM20 29h4v5h-4zM32 29h3v5h-3zM37 29h3v5h-3zM12 38h4v5h-4zM20 38h4v5h-4z" fill="#ffe3a1"/><path d="M13 12V6h9v6z" fill="#a8754a"/><path d="M11 6l6.500-4L24 6z" fill="#6f5140"/></svg>レンガの まち</button><button data-v="rain"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 2h44v44H2z" fill="#7f99ad"/><path d="M2 38h44v8H2z" fill="#5f6c80"/><ellipse cx="16" cy="42" rx="10" ry="2.500" fill="#b9d8e8"/><path d="M7 25a17 15 0 0 1 34 0z" fill="#e0506a"/><path d="M18.500 25C18.500 16 21 11 24 10c3 1 5.500 6 5.500 15z" fill="#fff"/><path d="M23 10V7h2v3zM23 25h2v11a4 4 0 0 1-8 0h2a2 2 0 0 0 4 0z" fill="#1c2b4d"/><path d="M6 6l-2 6M14 4l-2 5M38 5l-2 6M44 14l-2 6M36 30l-2 6M43 29l-2 6M7 30l-2 6" stroke="#e9f4fb" stroke-width="1.800" stroke-linecap="round"/></svg>あめの まち</button></div>
 <div class="pick" id="lev"><button data-v="easy">やさしい</button><button data-v="normal">ふつう</button><button data-v="hard">むずかしい</button></div>
-<button class="big" id="play" disabled>よみこみちゅう</button><div class="small"><button class="ten"></button><button class="shop"></button><button id="wear">いろを えらぶ</button></div><div class="small"><button class="snd"></button><button id="menu2">おとな用：動きの計測</button><button class="full">全画面</button></div></div>
+<button class="big" id="play" disabled>よみこみちゅう</button><div class="small"><button class="ten"></button><button class="shop"></button><button id="wear">いろを えらぶ</button></div><div class="small"><button class="snd"></button><button id="timeset">おとな用：時間の設定</button><button id="menu2">おとな用：動きの計測</button><button class="full">全画面</button></div></div>
 <div id="dress" hidden><div class="pick" id="col" role="group" aria-label="いろ"></div><button class="big" id="done">これにする</button></div>
 <div id="paper" aria-hidden="true"></div>
 <style>
@@ -130,6 +130,31 @@ fieldset button[aria-pressed=true]{background:var(--ink);color:#fff}
 #out strong{display:block;font-size:20px;font-weight:900;line-height:1.35}
 #out span{display:block;font-size:15px;overflow-wrap:anywhere}
 </style>
+<style>
+#rest{background:var(--sun)}
+#lock{position:fixed;inset:0;z-index:20;background:#27406e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;padding:20px;text-align:center;overflow:auto}
+#lock>*{flex:none}#lock svg{width:min(230px,38vh);height:auto}
+#lock h2{margin:0;font-weight:900;font-size:clamp(30px,6vw,54px);line-height:1.15}
+#lock p{margin:0;font-weight:800;font-size:clamp(18px,2.6vw,24px);line-height:1.6;max-width:26em}
+#lock button{background:#ffffff26;color:#fff;font-size:16px}
+#pin,#care{position:fixed;inset:0;z-index:30;background:#1c2b4de6;display:flex;padding:14px;overflow:auto}
+#pin>div,#care>div{background:var(--paper);border-radius:22px;padding:20px 22px;margin:auto;width:100%;max-width:360px;text-align:center}
+#care>div{max-width:640px;text-align:left}
+#pin h2{font-size:21px}#pin p{margin:0;min-height:1.6em;font-size:15px}
+#dots{font-weight:900;font-size:34px;letter-spacing:.25em;min-height:52px;line-height:52px;padding-left:.25em}
+#keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 12px}
+#keys button{min-height:58px;font-size:25px;font-weight:900;background:#eadfc8;padding:0}#keys .ok{background:var(--blue);color:#fff;font-size:19px}#keys .back{font-size:17px}
+#keys button:disabled{opacity:.4}
+#care p{margin:0 0 14px}#care button{background:#eadfc8}#care fieldset button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-height:560px){#pin>div{padding:10px 18px}#keys button{min-height:42px;font-size:21px}#keys{gap:6px;margin:4px 0 8px}#dots{min-height:34px;line-height:34px;font-size:26px}}
+</style>
+<div id="lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockT"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M182 14a34 34 0 1 0 30 50 28 28 0 0 1-30-50z" fill="#ffd23f"/><g fill="#fff"><circle cx="40" cy="30" r="3"/><circle cx="92" cy="16" r="2.500"/><circle cx="132" cy="40" r="2.500"/><circle cx="18" cy="66" r="2.500"/></g><path d="M10 132h220v10H10z" fill="#18294a"/><path d="M34 92h16a14 14 0 0 1 0 28H34z" fill="#fff"/><circle cx="62" cy="104" r="17" fill="#3b72ff"/><path d="M76 96h118a16 16 0 0 1 16 16v20H64v-18z" fill="#ef5b4c"/><path d="M76 96h22v36H64v-18z" fill="#fff6e4"/><path d="M55 104q4 4 8 0M66 104q4 4 8 0" stroke="#1c2b4d" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M84 72h12l-12 12h12M104 50h16l-16 16h16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2 id="lockT">きょうの ゲームは おしまい</h2><p>たくさん あそんだね。<br>とおくを みて めを やすめよう。<br>からだも うごかそう！</p><button id="more">おとなの ひとへ：時間を延長する</button></div>
+<div id="care" hidden role="dialog" aria-modal="true"><div><h2>遊ぶ時間の設定</h2><p id="used"></p>
+<fieldset id="lim"><legend>1日に遊べる時間</legend></fieldset><fieldset id="ext"><legend>今日だけ延長する</legend></fieldset>
+<p>ゲームを開いている時間を数えます。「とめる」の間と、この画面の間は数えません。日付が変わると、また最初から遊べます。</p>
+<div class="row"><button id="zero">今日の時間を0に戻す</button><button id="repin">パスワードを変える</button><button id="careX">とじる</button></div></div></div>
+<div id="pin" hidden role="dialog" aria-modal="true" aria-labelledby="pinT"><div><h2 id="pinT"></h2><div id="dots" aria-live="polite"></div><p id="pinM" role="status"></p><div id="keys"></div><button id="pinX">やめる</button></div></div>
 <div id="panel" hidden><div>
 <h2>うごきの計測</h2>
 <p>人数の上限まで全員を仲間にして自動で歩かせ、いちばん重い状態を約23秒測ります。計測中は画面に触れず、ほかのアプリは閉じてください。</p>
@@ -905,6 +930,7 @@ const sfx={tap:()=>tone(660,.09,0,'sine',.4,880),
   go:()=>[523,784].forEach((f,i)=>tone(f,.16,i*.12)),
   mag:()=>{for(let i=0;i<6;i++)tone(300+i*70,.22,i*.1,'sine',.6,620+i*110)},
   spd:()=>{tone(260,.4,0,'sawtooth',.3,1500);[784,988,1319].forEach((f,i)=>tone(f,.12,.22+i*.07,'triangle',.5))},
+  warn:()=>[784,659,784,659].forEach((f,i)=>tone(f,.22,i*.24,'triangle',.5)),
   fade:()=>tone(620,.3,0,'sine',.4,300),
   buy:()=>[988,1319,1568,2093].forEach((f,i)=>tone(f,.16,i*.07,'triangle',.5)),
   // 相手のチームを全部取り込んだとき：ドーン、せり上がり、キラキラ
@@ -916,7 +942,7 @@ const sfx={tap:()=>tone(660,.09,0,'sine',.4,880),
 const showSnd=()=>{for(const b of document.querySelectorAll('.snd')){b.textContent=sndOn?'おと：あり':'おと：なし';b.setAttribute('aria-pressed',sndOn)}};
 for(const b of document.querySelectorAll('.snd'))b.onclick=()=>{sndOn=!sndOn;store.set('sound',sndOn?'on':'off');showSnd();if(sndOn)wake();else hush()};
 showSnd();
-document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&b.id!=='menu'){wake();setTimeout(sfx.tap,30)}},true);
+document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&b.id!=='menu'&&!b.closest('#lock,#pin,#care')){wake();setTimeout(sfx.tap,30)}},true);
 let paperT=0;function paper(n){const c=['#ef5b4c','#ffd23f','#1f5cff','#ffffff','#f0338f','#2fb36a'],q=Math.random;
   $('paper').innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${q()*100}%;background:${c[i%6]};--x:${(q()*160-80)|0}px;--r:${(q()*1400-700)|0}deg;--d:${(1.5+q()*1.3).toFixed(2)}s;--w:${(q()*.6).toFixed(2)}s"></i>`).join('');
   clearTimeout(paperT);paperT=setTimeout(()=>$('paper').textContent='',3500)}
@@ -960,6 +986,55 @@ function finishMatch(){mode='end';wayDraw();joy.hidden=true;pid=null;$('hud').hi
   if(over==='caught')sfx.caught();else if(me.r===1){sfx.win(clock-ateAt<1?1.25:0);paper(70)}else sfx.end();
   $('final').hidden=over==='caught';if(over!=='caught')rows($('final'),l,true);$('end').hidden=false}
 function onOut(t,by){if(mode!=='play')return;if(by===0){ateAt=clock;sfx.eat();paper(50);pop(TEAM[t][0]+'を ぜんぶ なかまに した！')}else pop(TEAM[t][0]+'が いなくなった')}
+
+// ---- 遊ぶ時間の制限 ----
+// limit：1日の上限（分、0は制限なし）、used：今日遊んだ秒数、extra：今日だけの延長（秒）
+const care={limit:0,day:'',used:0,extra:0,hash:'',salt:'',miss:0,until:0};
+const loadCare=()=>{try{Object.assign(care,JSON.parse(store.get('care')||'{}'))}catch(e){}};loadCare();
+const saveCare=()=>store.set('care',JSON.stringify(care));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const newDay=()=>{const d=today();if(d>care.day){care.day=d;care.used=care.extra=0;saveCare();return true}};      // 日付が戻ったときは数え直さない
+const leftSec=()=>care.limit?care.limit*60+care.extra-care.used:Infinity;
+let held='title',lastTick=performance.now(),warned=new Set(),unsaved=0;
+function showRest(){const l=leftSec();$('rest').hidden=l===Infinity;if(l!==Infinity)$('rest').textContent=`きょうは あと ${Math.max(1,Math.ceil(l/60))}ふん あそべるよ`}
+function lockUp(){if(mode==='lock')return;held=mode;mode='lock';joy.hidden=true;pid=null;if(held==='play')wayDraw();$('lock').hidden=false;sfx.end();setTimeout(()=>{if(mode==='lock')hush()},1500);saveCare()}
+function unlock(){if(mode!=='lock')return;$('lock').hidden=true;mode=held;warned.clear();
+  if(held==='play')pause();else if(held==='title')$('title').hidden=$('dress').hidden&&$('store').hidden?false:$('title').hidden;showRest()}   // 試合の途中だったら「おやすみちゅう」から再開する
+function tick(){const t=performance.now(),d=Math.min(2,(t-lastTick)/1000);lastTick=t;newDay();
+  const busy=!$('care').hidden||!$('pin').hidden;
+  if(!document.hidden&&!busy&&['play','title','end','dress'].includes(mode)){care.used+=d;unsaved+=d;if(unsaved>=5){unsaved=0;saveCare()}}
+  const l=leftSec();if(mode==='lock'){if(l>0&&!busy)unlock();return}
+  if(l<=0&&!busy&&['play','title','end','dress'].includes(mode))return lockUp();
+  if(mode==='play'&&!over)for(const m of[5,1])if(l<=m*60&&l>m*60-20&&!warned.has(m)){warned.add(m);pop(`あそぶ じかんは あと ${m}ふん`,3500);sfx.warn()}
+  if(mode==='title')showRest()}
+// パスワードは数字のまま残さず、元に戻せない形に変えて保存する
+async function scramble(v){const t=care.salt+':'+v;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let a=2166136261,b=5381;for(let r=0;r<2000;r++)for(const c of t){a=Math.imul(a^c.charCodeAt(0),16777619)>>>0;b=(Math.imul(b,33)^a)>>>0}return'f'+a.toString(16)+b.toString(16)}}
+let code='',ask=null;
+function pinDraw(m){$('dots').textContent='●'.repeat(code.length);if(m!==undefined)$('pinM').textContent=m;const w=Math.ceil((care.until-Date.now())/1000),stop=ask?.check&&w>0;for(const b of $('keys').children)b.disabled=stop||(b.className==='ok'&&code.length<4);if(stop)$('pinM').textContent=`まちがいが続いたので、あと${w}秒お待ちください`}
+function pinOpen(title,o){ask=o;code='';$('pinT').textContent=title;$('pin').hidden=false;pinDraw(o.note||'')}
+const pinClose=()=>{$('pin').hidden=true;ask=null;code=''};
+setInterval(()=>{if(!$('pin').hidden&&ask?.check&&care.until){if(care.until>Date.now())pinDraw();else{care.until=0;saveCare();pinDraw('もう一度入力してください')}}},1000);
+async function pinOk(){if(!ask||code.length<4)return;const v=code,a=ask;
+  if(a.check){if(care.until>Date.now())return;if(await scramble(v)===care.hash){care.miss=0;care.until=0;saveCare();pinClose();a.then()}else{care.miss++;if(care.miss%5===0)care.until=Date.now()+6e4*Math.min(10,care.miss/5);saveCare();code='';pinDraw('パスワードが違います')}return}
+  if(!a.first)return pinOpen('もう一度、同じ数字を入れてください',{first:v,then:a.then});
+  if(a.first!==v)return pinOpen('パスワードを決めてください',{then:a.then,note:'1回目と違いました。最初から入れてください'});
+  care.salt=Array.from({length:4},()=>Math.random().toString(36).slice(2)).join('');care.hash=await scramble(v);care.miss=care.until=0;saveCare();pinClose();a.then()}
+$('keys').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}">${n}</button>`).join('')+'<button class="back">けす</button><button data-n="0">0</button><button class="ok">決定</button>';
+$('keys').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.className==='ok')return pinOk();if(b.className==='back')code=code.slice(0,-1);else if(code.length<8)code+=b.dataset.n;pinDraw('')};
+addEventListener('keydown',e=>{if($('pin').hidden)return;if(/^[0-9]$/.test(e.key)&&code.length<8&&!$('keys').firstChild.disabled){code+=e.key;pinDraw('')}else if(e.key==='Backspace'){code=code.slice(0,-1);pinDraw('')}else if(e.key==='Enter'){e.preventDefault();pinOk()}});
+$('pinX').onclick=pinClose;
+const setPin=then=>pinOpen('パスワードを決めてください',{then,note:'数字4〜8けた。お子さんが知らない数字に'}),checkPin=then=>pinOpen('おとな用のパスワード',{check:true,then});
+function careOpen(){newDay();$('care').hidden=false;careDraw()}
+function careDraw(){const l=leftSec(),m=v=>v<60?Math.floor(v)+'秒':Math.floor(v/60)+'分';$('used').textContent=`今日遊んだ時間：${m(care.used)}`+(care.limit?`　／　残り：${m(Math.max(0,l))}`:'　／　制限なし');
+  for(const b of $('lim').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.v===care.limit);$('ext').hidden=!care.limit}
+$('lim').insertAdjacentHTML('beforeend',[0,10,15,20,30,45,60,90].map(v=>`<button data-v="${v}">${v?v+'分':'制限なし'}</button>`).join(''));
+$('ext').insertAdjacentHTML('beforeend',[5,10,15,30].map(v=>`<button data-v="${v}">＋${v}分</button>`).join(''));
+$('lim').onclick=e=>{const v=e.target.dataset?.v;if(v===undefined)return;care.limit=+v;care.extra=0;warned.clear();saveCare();careDraw()};
+$('ext').onclick=e=>{const v=+e.target.dataset?.v;if(!v)return;care.extra=Math.max(care.extra,care.used-care.limit*60)+v*60;warned.clear();saveCare();careDraw()};   // 使い切っていたら、今から数えて延長する
+$('zero').onclick=()=>{care.day=today();care.used=care.extra=0;warned.clear();saveCare();careDraw()};$('repin').onclick=()=>setPin(careDraw);$('careX').onclick=()=>{$('care').hidden=true;tick()};
+$('timeset').onclick=()=>care.hash?checkPin(careOpen):setPin(careOpen);$('more').onclick=()=>care.hash?checkPin(careOpen):careOpen();
+setInterval(tick,1000);
+
 const mark=(id,v)=>{for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===String(v))};
 $('cnt').onclick=e=>{const v=+e.target.dataset?.v;if(v){total=v;store.set('total',v);mark('cnt',v)}};
 $('qua').onclick=e=>{const v=+e.target.dataset?.v;if(v){quality=v;mark('qua',v);size()}};
@@ -975,7 +1050,7 @@ $('quit').onclick=$('home').onclick=$('close').onclick=toTitle;
 $('menu').onclick=()=>mode==='test'?openPanel():pause();$('menu2').onclick=openPanel;$('go').onclick=startTest;
 for(const b of document.querySelectorAll('.full'))b.onclick=async()=>{const r=document.documentElement;try{if(document.fullscreenElement)await document.exitFullscreen();else{await r.requestFullscreen({navigationUI:'hide'});await screen.orientation?.lock?.('landscape')}}catch(_){if(!document.fullscreenElement)b.textContent='全画面は使えません'}};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report);$('copy').textContent='コピーしました'}catch(_){$('copy').textContent='コピーできません'}setTimeout(()=>$('copy').textContent='結果をコピー',2000)};
-let popT=0;const pop=t=>{$('pop').textContent=t;$('pop').classList.add('on');clearTimeout(popT);popT=setTimeout(()=>$('pop').classList.remove('on'),1100)};
+let popT=0;const pop=(t,ms=1100)=>{$('pop').textContent=t;$('pop').classList.add('on');clearTimeout(popT);popT=setTimeout(()=>$('pop').classList.remove('on'),ms)};
 
 let slowT=0,slowN=0;
 let lastSec=99,wasSafe=true,ateAt=-9;
@@ -996,9 +1071,9 @@ function loop(now){requestAnimationFrame(loop);
     if(mode==='play')for(const g of[10,50,100,200])if(shown>=g&&mile<g){mile=g;pop(g+'にん！');sfx.mile();if(g<200)paper(26)}}
   if(mode==='play'){if(!hurry&&clock>CFG.matchSec-10){hurry=true;pop('あと 10びょう！')}const sec=Math.ceil(CFG.matchSec-clock);if(sec!==lastSec){lastSec=sec;if(sec<=10&&sec>0)sfx.tick()}
     if(wasSafe&&clock>=CFG.safeSec){wasSafe=false;sfx.go()}if(over)finishMatch()}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pid=null;joy.hidden=true;if(mode==='test')openPanel();else pause();hush()}else if(mode!=='pause')wake()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pid=null;joy.hidden=true;if(mode==='test')openPanel();else pause();saveCare();hush()}else{loadCare();lastTick=performance.now();if(mode!=='pause'&&mode!=='lock')wake()}});
 el.addEventListener('webglcontextlost',e=>{e.preventDefault();mode='panel';fail('表示が止まりました。ページを開き直してください');$('title').hidden=false});
-useStage(stage);dress();size();reset(false);showBag();$('play').disabled=false;$('play').textContent='あそぶ';
+useStage(stage);dress();size();reset(false);showBag();$('play').disabled=false;$('play').textContent='あそぶ';newDay();showRest();tick();
 window.game={stageInfo:()=>now.info,useStage,bag,on,saveBag,showBag,TEAM,sfx,ways,cam,draw:()=>({...renderer.info.render}),inside:(x,z)=>rects(x,z).some(q=>within(q,x,z,-.02)),X,Z,team,size:size_,DX,DZ,alive,P,H,open,CFG,reset,step,setLevel:v=>{level=v},setMode:v=>{mode=v},info:()=>({N,K,over,peak,clock,mode,sizes:[...size_]}),table};
 requestAnimationFrame(loop);
 }
