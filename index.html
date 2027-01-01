@@ -139,7 +139,7 @@ fieldset button[aria-pressed=true]{background:var(--ink);color:#fff}
 #out span{display:block;font-size:15px;overflow-wrap:anywhere}
 </style>
 <div id="panel" hidden><div>
-<h2>うごきの計測</h2><p>このゲームの版：2027-01-01 その2（レンガの まち）</p>
+<h2>うごきの計測</h2><p>このゲームの版：2027-01-01 その3（自動更新）</p>
 <p>人数の上限まで全員を仲間にして自動で歩かせ、いちばん重い状態を約23秒測ります。計測中は画面に触れず、ほかのアプリは閉じてください。</p>
 <fieldset id="cnt"><legend>同時に出す人数の上限（試合にも反映）</legend><button data-v="400">400人</button><button data-v="550">550人</button><button data-v="700">700人</button></fieldset>
 <fieldset id="qua"><legend>画質</legend><button data-v="1">ふつう</button><button data-v="0.7">かるい</button></fieldset>
@@ -901,5 +901,26 @@ requestAnimationFrame(loop);
 }
 }
 </script>
-<script>if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>
+// 更新：起動時、アプリに戻ったとき、30分ごとに新しい版を確かめ、遊んでいないときに切り替える
+if(/^https?:$/.test(location.protocol)&&'serviceWorker'in navigator){
+  const VER="2027-01-01 その3（自動更新）",$=i=>document.getElementById(i);let ready=false,busy=false,last=0;
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+  const idle=()=>!$('title').hidden&&!document.hidden;
+  const tried=()=>{try{return Date.now()-(+sessionStorage.getItem('swap')||0)<3e5}catch(e){return true}};   // 自動の読み直しは5分に1回まで
+  const swap=()=>{if(!ready||!idle()||tried())return;try{sessionStorage.setItem('swap',Date.now())}catch(e){}location.reload()};
+  async function check(){if(busy||ready)return ready?'new':'wait';busy=true;last=Date.now();
+    try{const v=(await(await fetch('version.json?'+last,{cache:'no-store'})).json()).v;if(v===VER)return'same';
+      // 本体も新しくなっているのを確かめ、保存してから切り替える（途中の状態で何度も読み直さないため）
+      const r=await fetch('./',{cache:'no-store'});if(!r.ok)return'wait';const t=await r.text();if(!t.includes('const VER='+JSON.stringify(v)))return'wait';
+      await(await caches.open('hito-1')).put('./',new Response(t,{headers:{'content-type':'text/html; charset=utf-8'}}));ready=true;return'new'}
+    catch(e){return'off'}finally{busy=false}}
+  check().then(swap);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>1000)check().then(swap)});
+  setInterval(()=>{if(!document.hidden&&Date.now()-last>18e5)check()},6e4);
+  setInterval(swap,1500);
+  const b=document.createElement('button');b.id='upd';b.textContent='新しい版を確認';$('close').before(b);
+  b.onclick=async()=>{b.textContent='確認中…';const r=await check();if(r==='new'){b.textContent='更新します';location.reload()}else b.textContent={same:'最新の版です',wait:'準備中です。数分後にもう一度',off:'ネットにつながりません'}[r]};
+}
+</script>
 </body></html>

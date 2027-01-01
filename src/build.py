@@ -26,7 +26,8 @@ src=src[:i]+'''<meta name="robots" content="noindex,nofollow"><meta name="theme-
 '''+css+'</style>'+src[j:]
 one('<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>','<script>\n'+three+'\n</script>')
 one('<h2>うごきの計測</h2>','<h2>うごきの計測</h2><p>このゲームの版：'+ver+'</p>')
-one('</body></html>',"<script>if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>\n</body></html>")
+one('</body></html>',open(R+'src/update.html').read().replace('@VER@',json.dumps(ver,ensure_ascii=False))+'</body></html>')
+json.dump({'v':ver},open(R+'version.json','w'),ensure_ascii=False)
 assert 'https://cdn' not in src and 'googleapis' not in src
 open(R+'index.html','w').write(src)
 json.dump({"name":"ひとあつめるゲーム","short_name":"ひとあつめる","lang":"ja","id":"./","start_url":"./","scope":"./","display":"fullscreen","display_override":["fullscreen","standalone"],"orientation":"landscape","background_color":"#8a90a4","theme_color":"#1c2b4d","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(R+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)
@@ -35,6 +36,7 @@ const BOX='hito-1',FILES=['./','manifest.webmanifest','icon-192.png','icon-512.p
 self.addEventListener('install',e=>e.waitUntil(caches.open(BOX).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;
+  if(q.url.includes('version.json')||q.cache==='no-store')return;            // 更新の確認は、いつもネットに聞く
   const key=q.mode==='navigate'?'./':q;
   const net=fetch(q,{cache:'no-cache'}).then(async r=>{if(r.ok&&!r.redirected)await(await caches.open(BOX)).put(key,r.clone());return r});
   const late=new Promise(r=>setTimeout(r,4000)).then(()=>caches.match(key)).then(r=>r||net);
